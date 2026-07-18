@@ -40,3 +40,14 @@ steps:
     PathtoPublish: '$(Build.ArtifactStagingDirectory)'
     ArtifactName: 'drop'
     publishLocation: 'Container'
+
+# ==========================================
+# CD - Deploy to Azure App Service
+# ==========================================
+- task: AzureWebApp@1
+  displayName: 'Deploy to Azure App Service'
+  inputs:
+    azureSubscription: 'ClaimFlow-Azure-Connection'
+    appType: 'webApp'
+    appName: 'claimflow-api-shiva'
+    package: '$(Build.ArtifactStagingDirectory)/**/*.zip'
