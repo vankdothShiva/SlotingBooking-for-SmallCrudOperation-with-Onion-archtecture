@@ -50,4 +50,4 @@ steps:
     azureSubscription: 'ClaimFlow-Azure-Connection'
     appType: 'webApp'
     appName: 'claimflow-api-shiva'
-    package: '$(Build.ArtifactStagingDirectory)/**/*.zip'
+    package: '$(Build.ArtifactStagingDirectory)'
